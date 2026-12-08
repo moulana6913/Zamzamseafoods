@@ -632,6 +632,7 @@ async function ensureCustomerAuth(){
 
 /* PLACE ORDER */
 
+
 async function placeOrder(){
  if(!cart.length){
   alert("முதலில் மீன் தேர்வு செய்யுங்கள்");
@@ -658,6 +659,12 @@ async function placeOrder(){
   alert("கடந்த தேதியைத் தேர்வு செய்ய முடியாது");
   return;
  }
+
+ // WhatsApp புதிய Tab திறக்க தயாராகிறது
+ let waTab=null;
+ try{
+  waTab=window.open("about:blank","_blank");
+ }catch(e){}
 
  try{
   await ensureCustomerAuth();
@@ -688,9 +695,36 @@ async function placeOrder(){
    createdAt:serverTimestamp()
   };
 
+  // Firebase-ல் Order Save
   const result=await addDoc(collection(db,"orders"),order);
 
+  // WhatsApp Message
+  const ADMIN_WHATSAPP="919999999999";
+
+  const message=
+`🐟 ZAMZAM SEA FOOD - NEW ORDER
+
+🆔 Order ID: ${result.id}
+
+👤 Name: ${name}
+📞 Phone: ${phone}
+📍 Area: ${area}
+🏠 Address: ${address}
+📅 Delivery Date: ${date}
+🕗 Time: காலை 8:00 AM
+
+🐟 Fish Details:
+${items.map(i=>i.name+" - "+i.grams+"g").join("\n")}
+
+🧹 Cleaning: ${order.cleaning}
+📝 Note: ${order.note || "இல்லை"}`;
+
+  const whatsappURL=
+   "https://wa.me/"+ADMIN_WHATSAPP+
+   "?text="+encodeURIComponent(message);
+
   const savedPhone=phone;
+
   cart=[];
   saveCart();
 
@@ -705,10 +739,19 @@ async function placeOrder(){
   document.getElementById("lookupPhone").value=savedPhone;
   findMyOrders();
 
+  // WhatsApp திறக்கும்
+  if(waTab){
+   waTab.location.href=whatsappURL;
+  }else{
+   window.location.href=whatsappURL;
+  }
+
  }catch(error){
+  if(waTab) waTab.close();
   alert("Order Save ஆகவில்லை: "+error.message);
  }
 }
+
 
 /* CUSTOMER ORDERS */
 
