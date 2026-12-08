@@ -1077,6 +1077,28 @@ await signInAnonymously(auth);
 });
 
 updateCartCount();
+ const ADMIN_WHATSAPP = "919965391463";
+
+function sendOrderToAdmin(order) {
+  const message = `
+🐟 ZAMZAM SEA FOOD - NEW ORDER
+
+Order ID: ${order.id}
+Name: ${order.name}
+Phone: ${order.phone}
+Area: ${order.area}
+Address: ${order.address}
+Delivery Date: ${order.date}
+Items: ${order.items.map(i => i.name + " - " + i.grams + "g").join(", ")}
+Cleaning: ${order.cleaning}
+Note: ${order.note || "இல்லை"}
+`;
+
+  const url = "https://wa.me/" + ADMIN_WHATSAPP +
+              "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
 
 </script>
 
