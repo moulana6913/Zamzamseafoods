@@ -755,6 +755,7 @@ ${items.map(i=>i.name+" - "+i.grams+"g").join("\n")}
 
 /* CUSTOMER ORDERS */
 
+
 async function findMyOrders(){
  const phone=document.getElementById("lookupPhone").value.trim();
  const box=document.getElementById("myOrders");
@@ -808,8 +809,49 @@ function orderHTML(o){
    <b>${o.finalRate ? "₹"+esc(o.finalRate) : "Market வாங்கிய பிறகு உறுதி செய்யப்படும்"}</b>
   </div>
   <div class="small">Payment: Cash on Delivery</div>
+
+  <button class="btn"
+   style="background:#dc2626;color:white;width:100%;margin-top:12px"
+   onclick="deleteMyOrder('${esc(o.id)}')">
+   🗑️ Delete Order
+  </button>
  </div>`;
 }
+
+async function deleteMyOrder(orderId){
+ if(!confirm("இந்த Order-ஐ நிரந்தரமாக Delete செய்ய வேண்டுமா?")){
+  return;
+ }
+
+ try{
+  await ensureCustomerAuth();
+
+  const orderRef=doc(db,"orders",orderId);
+
+  // Order உரிமையாளர் சரிபார்ப்பு
+  const orderSnap=await getDoc(orderRef);
+
+  if(!orderSnap.exists()){
+   alert("இந்த Order ஏற்கனவே நீக்கப்பட்டுள்ளது.");
+   findMyOrders();
+   return;
+  }
+
+  if(orderSnap.data().ownerUid!==auth.currentUser.uid){
+   alert("இந்த Order-ஐ நீக்க உங்களுக்கு அனுமதி இல்லை.");
+   return;
+  }
+
+  await deleteDoc(orderRef);
+
+  alert("Order வெற்றிகரமாக நீக்கப்பட்டது!");
+  findMyOrders();
+
+ }catch(error){
+  alert("Delete செய்ய முடியவில்லை: "+error.message);
+ }
+}
+
 
 /* ADMIN LOGIN */
 
