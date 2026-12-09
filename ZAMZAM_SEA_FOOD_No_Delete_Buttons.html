@@ -1,0 +1,1131 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#063b66">
+<title>ZAMZAM SEA FOOD</title>
+
+<style>
+:root{
+ --blue:#063b66;
+ --blue2:#0879b9;
+ --light:#eaf6fc;
+ --gold:#f5b942;
+ --ink:#173044;
+ --muted:#687b89;
+ --green:#16845b;
+ --red:#c74444;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Tamil",sans-serif;
+ background:#f3f8fb;
+ color:var(--ink)
+}
+header{
+ position:sticky;top:0;z-index:1000;
+ background:linear-gradient(135deg,#052e50,#0879b9);
+ color:white;padding:18px 16px 22px;
+ border-radius:0 0 24px 24px;
+ box-shadow:0 4px 14px #063b6622
+}
+.top{display:flex;align-items:center;gap:12px}
+.logo{
+ width:54px;height:54px;border-radius:17px;
+ background:#fff;overflow:hidden;flex:0 0 54px
+}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand{font-size:20px;font-weight:900}
+.tag{font-size:12px;opacity:.9;margin-top:4px}
+nav{display:flex;gap:8px;margin-top:17px;overflow:auto}
+nav button{
+ white-space:nowrap;border:1px solid #ffffff55;
+ background:#ffffff18;color:#fff;
+ padding:9px 13px;border-radius:20px;font-weight:700
+}
+nav button.active{background:white;color:var(--blue)}
+main{max-width:900px;margin:auto;padding:15px}
+.hero{
+ background:linear-gradient(120deg,#dff4ff,#fff);
+ border:1px solid #cce9f8;border-radius:18px;
+ padding:18px;margin-bottom:15px
+}
+.hero h2{margin:0 0 7px;color:var(--blue);font-size:22px}
+.hero p{margin:0;color:#456274;line-height:1.5;font-size:14px}
+.notice{
+ background:#fff8e8;border:1px solid #f4d58c;
+ padding:11px 13px;border-radius:12px;
+ font-size:13px;line-height:1.5;margin:12px 0
+}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:18px 2px 10px
+}
+.section-title h3{margin:0;color:var(--blue);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{
+ background:#fff;border:1px solid #e1edf3;
+ border-radius:16px;overflow:hidden;
+ box-shadow:0 3px 10px #15384d0b
+}
+.fishpic{
+ height:120px;background:linear-gradient(135deg,#e5f6ff,#c9eafa);
+ display:grid;place-items:center;font-size:48px;overflow:hidden
+}
+.pbody{padding:11px}
+.pbody h4{margin:0 0 5px;font-size:16px}
+.price{font-weight:800;color:var(--blue2);font-size:15px}
+.approx{
+ display:inline-block;background:#fff2d5;color:#875b00;
+ border-radius:20px;padding:3px 7px;font-size:10px;margin-top:5px
+}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.actions{display:flex;gap:7px;margin-top:10px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}
+.primary{background:var(--blue2);color:#fff}
+.secondary{background:#e8f4fb;color:var(--blue)}
+.danger{background:#ffeded;color:var(--red)}
+.success{background:#e5f7ee;color:var(--green)}
+.full{width:100%}
+.card{
+ background:#fff;border:1px solid #e1edf3;
+ border-radius:16px;padding:15px;margin:12px 0;
+ box-shadow:0 3px 10px #15384d08
+}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #cbdde7;
+ border-radius:10px;font:inherit;background:#fff;color:var(--ink)
+}
+textarea{min-height:75px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#e9f4fb;color:var(--blue);font-size:11px;font-weight:800
+}
+.order{border:1px solid #e1edf3;border-radius:14px;padding:13px;margin:10px 0;background:white}
+.order h4{margin:0 0 7px}
+.orderline{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:25px 10px}
+footer{text-align:center;color:#82929d;font-size:11px;padding:25px 10px}
+hr{border:0;border-top:1px solid #e8eff3;margin:12px 0}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fishpic{height:145px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="top">
+  <div class="logo">
+   <img src="logo.jpg" alt="ZAMZAM SEA FOOD">
+  </div>
+  <div>
+   <div class="brand">ZAMZAM SEA FOOD</div>
+   <div class="tag">Fresh Fish • Pre-Booking • Home Delivery</div>
+  </div>
+ </div>
+
+ <nav>
+  <button class="active" data-page="home" onclick="showPage('home')">Home</button>
+  <button data-page="cart" onclick="showPage('cart')">🛒 Cart <span id="cartCount">0</span></button>
+  <button data-page="orders" onclick="showPage('orders')">My Order</button>
+  <button data-page="admin" onclick="showPage('admin')">Admin</button>
+ </nav>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<section id="homePage">
+ <div class="hero">
+  <h2>இன்றைய மீன் முன்பதிவு 🐠</h2>
+  <p>
+   உங்களுக்குத் தேவையான மீன்களை முன்பதிவு செய்யுங்கள்.
+   Market-ல் வாங்கிய பிறகு இறுதி விலை உறுதி செய்து
+   காலை 8 மணிக்கு வீட்டிற்கு Delivery.
+  </p>
+ </div>
+
+ <div class="notice">
+  <b>முக்கிய குறிப்பு:</b>
+  இங்கு காட்டப்படும் விலை தோராயமானது மட்டுமே.
+  Market-ல் வாங்கிய பிறகு Final Rate உறுதி செய்யப்படும்.
+  Payment: Cash on Delivery மட்டும்.
+ </div>
+
+ <div class="section-title">
+  <h3>🐟 மீன் வகைகள்</h3>
+  <span class="pill">Home Delivery</span>
+ </div>
+
+ <div id="productGrid" class="grid"></div>
+</section>
+
+<!-- CART PAGE -->
+<section id="cartPage" class="hidden">
+ <div class="section-title">
+  <h3>🛒 உங்கள் Cart</h3>
+ </div>
+
+ <div id="cartItems"></div>
+
+ <div class="card">
+  <h3 style="margin-top:0;color:var(--blue)">Delivery Details</h3>
+
+  <label>பெயர் *</label>
+  <input id="custName" placeholder="உங்கள் பெயர்">
+
+  <label>மொபைல் எண் *</label>
+  <input id="custPhone" type="tel" inputmode="numeric"
+   maxlength="10" placeholder="10 இலக்க மொபைல் எண்">
+
+  <label>Delivery Area *</label>
+  <select id="deliveryAreaSelect"></select>
+
+  <label>வீட்டு முகவரி *</label>
+  <textarea id="custAddress" placeholder="Door No, Street, Area"></textarea>
+
+  <div class="row">
+   <div>
+    <label>Delivery Date *</label>
+    <select id="deliveryDate">
+     <option value="">Booking Date தேர்வு செய்யவும்</option>
+    </select>
+   </div>
+   <div>
+    <label>Delivery Time</label>
+    <input value="காலை 8:00 AM" disabled>
+   </div>
+  </div>
+
+  <label>மீன் சுத்தம் செய்ய வேண்டுமா?</label>
+  <select id="cleaning">
+   <option value="சுத்தம் செய்ய வேண்டும்">ஆம் – சுத்தம் செய்து தரவும்</option>
+   <option value="சுத்தம் செய்ய வேண்டாம்">வேண்டாம் – முழு மீனாக</option>
+  </select>
+
+  <label>கூடுதல் குறிப்பு</label>
+  <textarea id="customerNote" placeholder="உங்கள் விருப்பம் / குறிப்புகள்"></textarea>
+
+  <div class="notice">
+   💵 Payment: <b>Cash on Delivery</b><br>
+   Order செய்த பிறகு Market விலைக்கு ஏற்ப Final Rate உறுதி செய்யப்படும்.
+  </div>
+
+  <button class="btn primary full" onclick="placeOrder()">
+   முன்பதிவை உறுதி செய்
+  </button>
+ </div>
+</section>
+
+<!-- MY ORDERS PAGE -->
+<section id="ordersPage" class="hidden">
+ <div class="section-title">
+  <h3>📦 என் முன்பதிவுகள்</h3>
+ </div>
+
+ <label>உங்கள் மொபைல் எண்</label>
+ <input id="lookupPhone" type="tel" maxlength="10"
+  placeholder="Order செய்த மொபைல் எண்">
+
+ <button class="btn primary" style="margin-top:9px" onclick="findMyOrders()">
+  Orders பார்க்க
+ </button>
+
+ <div id="myOrders"></div>
+</section>
+
+<!-- ADMIN PAGE -->
+<section id="adminPage" class="hidden">
+ <div class="hero">
+  <h2>Admin Panel</h2>
+  <p>மீன் விலை, Stock availability, Delivery Area மற்றும் Customer Orders நிர்வகிக்க.</p>
+ </div>
+
+ <!-- FIREBASE ADMIN LOGIN -->
+ <div id="adminLogin" class="card">
+  <h3>Admin Login</h3>
+
+  <label>Admin Email</label>
+  <input id="adminEmail" type="email" placeholder="Admin email">
+
+  <label>Password</label>
+  <input id="adminPassword" type="password" placeholder="Admin password">
+
+  <button class="btn primary full" style="margin-top:12px" onclick="adminLogin()">
+   Login
+  </button>
+ </div>
+
+ <div id="adminPanel" class="hidden">
+
+  <!-- ADD / EDIT FISH -->
+  <div class="card">
+   <h3 style="margin-top:0">➕ மீன் சேர்க்க / விலை மாற்ற</h3>
+
+   <input type="hidden" id="editFishId">
+
+   <label>மீன் பெயர்</label>
+   <input id="fishName" placeholder="உதா: வஞ்சிரம்">
+
+   <div class="row">
+    <div>
+     <label>குறைந்த விலை (₹/KG)</label>
+     <input id="fishMin" type="number" min="0" placeholder="800">
+    </div>
+    <div>
+     <label>அதிக விலை (₹/KG)</label>
+     <input id="fishMax" type="number" min="0" placeholder="1000">
+    </div>
+   </div>
+
+   <div class="row">
+    <div>
+     <label>Emoji</label>
+     <input id="fishEmoji" placeholder="🐟">
+    </div>
+    <div>
+     <label>Fish Photo URL</label>
+     <input id="fishPhoto" type="url" placeholder="Image URL">
+    </div>
+   </div>
+
+   <label>Availability</label>
+   <select id="fishAvailable">
+    <option value="yes">கிடைக்கும்</option>
+    <option value="no">தற்காலிகமாக இல்லை</option>
+   </select>
+
+   <button class="btn primary full" style="margin-top:12px" onclick="saveFish()">
+    Save Fish
+   </button>
+  </div>
+
+  <!-- DELIVERY AREA -->
+  <div class="card">
+   <h3 style="margin-top:0">📍 Delivery Area Management</h3>
+
+   <label>புதிய Delivery Area சேர்க்க</label>
+   <div class="row">
+    <input id="newArea" placeholder="புதிய ஊர் பெயர்">
+    <button class="btn primary" onclick="addArea()">+ Add Area</button>
+   </div>
+
+   <div id="adminAreaList"></div>
+   <p class="small">இங்கு சேர்க்கும் பகுதிகள் Customer Cart-ல் தேர்வு செய்யக் கிடைக்கும்.</p>
+  </div>
+
+  <!-- BOOKING DATES -->
+  <div class="card">
+   <h3>📅 Booking Available Dates</h3>
+
+   <label>புதிய Booking Date சேர்க்கவும்</label>
+   <div class="row">
+    <input type="date" id="newBookingDate">
+    <button class="btn primary" onclick="addBookingDate()">+ Add Date</button>
+   </div>
+
+   <div id="adminDateList"></div>
+   <p class="small">Customer இந்தப் பட்டியலில் உள்ள தேதிகளில் மட்டுமே Booking செய்ய முடியும்.</p>
+  </div>
+
+  <div class="section-title">
+   <h3>மீன் பட்டியல்</h3>
+  </div>
+  <div id="adminFishList"></div>
+
+  <div class="section-title">
+   <h3>Customer Orders</h3>
+  </div>
+  <div id="allOrders"></div>
+
+  <button class="btn danger full" onclick="adminLogout()">
+   Admin Logout
+  </button>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ © ZAMZAM SEA FOOD • Freshness delivered to your home
+</footer>
+
+<!-- பகுதி 2 இங்கே தொடரும் -->
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+import {
+ getFirestore, doc, getDoc, setDoc, collection,
+ addDoc, getDocs, query, where, updateDoc,
+deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+import {
+ getAuth, onAuthStateChanged, signInAnonymously,
+ signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyDH58w0vt95p0OOzkp7PfrF1O4Yda7VSIo",
+  authDomain: "zamzam-sea-foods.firebaseapp.com",
+  projectId: "zamzam-sea-foods",
+  storageBucket: "zamzam-sea-foods.firebasestorage.app",
+  messagingSenderId: "1029363192246",
+  appId: "1:1029363192246:web:56aa0bfa9918d5f6b03117"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const ADMIN_UID = "pMAfO85k1jWEwRVVa8L41M8cgl12";
+
+const defaultFish = [
+ {id:1,name:"வஞ்சிரம்",min:800,max:1000,emoji:"🐟",available:true},
+ {id:2,name:"சங்கரா",min:250,max:350,emoji:"🐠",available:true},
+ {id:3,name:"மத்தி",min:150,max:220,emoji:"🐟",available:true},
+ {id:4,name:"இறால்",min:350,max:500,emoji:"🦐",available:true},
+ {id:5,name:"நண்டு",min:300,max:450,emoji:"🦀",available:true},
+ {id:6,name:"கணவாய்",min:350,max:500,emoji:"🦑",available:true}
+];
+
+let fish = [...defaultFish];
+let cart = JSON.parse(localStorage.getItem("zamzam_cart") || "[]");
+let areas = ["Dalmiapuram","Pullambadi"];
+let availableDates = [];
+let orders = [];
+let isAdmin = false;
+let settingsLoaded = false;
+
+const settingsRef = doc(db,"settings","app");
+
+function esc(s){
+ return String(s ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function formatQty(grams){
+ if(grams >= 1000){
+  let kg=Math.floor(grams/1000);
+  let g=grams%1000;
+  return g ? kg+" KG "+g+" g" : kg+" KG";
+ }
+ return grams+" g";
+}
+
+function saveCart(){
+ localStorage.setItem("zamzam_cart",JSON.stringify(cart));
+ updateCartCount();
+}
+
+function showPage(page){
+ ["home","cart","orders","admin"].forEach(p=>{
+  document.getElementById(p+"Page").classList.toggle("hidden",p!==page);
+ });
+
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+
+ if(page==="home") renderFish();
+ if(page==="cart") renderCart();
+ if(page==="admin") renderAdmin();
+}
+
+function updateCartCount(){
+ document.getElementById("cartCount").textContent=cart.length;
+}
+
+function renderFish(){
+ document.getElementById("productGrid").innerHTML=fish.map(f=>{
+  const item=cart.find(i=>i.id===f.id);
+  const qty=item ? item.grams : 0;
+
+  return `
+  <article class="product">
+   <div class="fishpic">${f.image
+    ? `<img src="${esc(f.image)}" style="width:100%;height:100%;object-fit:cover">`
+    : esc(f.emoji || "🐟")}</div>
+   <div class="pbody">
+    <h4>${esc(f.name)}</h4>
+    <div class="price">₹${f.min} – ₹${f.max} / KG</div>
+    <span class="approx">தோராயமான விலை</span>
+    <p class="small">${f.available?"முன்பதிவு செய்யலாம்":"தற்காலிகமாக கிடைக்காது"}</p>
+    <div class="actions">
+     ${qty>0 ? `
+      <button class="btn secondary" onclick="changeQty(${f.id},-250)">−</button>
+      <button class="btn secondary full" disabled>${formatQty(qty)}</button>
+      <button class="btn primary" onclick="changeQty(${f.id},250)">+</button>
+     ` : `
+      <button class="btn primary full" ${!f.available?"disabled":""}
+       onclick="addToCart(${f.id})">+ Add</button>
+     `}
+    </div>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+function addToCart(id){
+ const f=fish.find(x=>x.id===id);
+ if(!f || !f.available) return;
+
+ const item=cart.find(x=>x.id===id);
+ if(item) item.grams+=250;
+ else cart.push({id,grams:250});
+
+ saveCart();
+ renderFish();
+}
+
+function changeQty(id,n){
+ const item=cart.find(x=>x.id===id);
+ if(!item) return;
+
+ item.grams+=n;
+ if(item.grams<=0) cart=cart.filter(x=>x.id!==id);
+
+ saveCart();
+ renderCart();
+ renderFish();
+}
+
+function removeCart(id){
+ cart=cart.filter(x=>x.id!==id);
+ saveCart();
+ renderCart();
+ renderFish();
+}
+
+function renderAreaOptions(){
+ const select=document.getElementById("deliveryAreaSelect");
+ const old=select.value;
+
+ select.innerHTML=areas.map(a=>
+  `<option value="${esc(a)}">${esc(a)}</option>`
+ ).join("");
+
+ if(areas.includes(old)) select.value=old;
+}
+
+function renderBookingDates(){
+ const select=document.getElementById("deliveryDate");
+ const old=select.value;
+
+ select.innerHTML='<option value="">Booking Date தேர்வு செய்யவும்</option>';
+
+ availableDates.forEach(date=>{
+  const op=document.createElement("option");
+  op.value=date;
+  op.textContent=new Date(date+"T00:00:00").toLocaleDateString("en-IN");
+  select.appendChild(op);
+ });
+
+ if(availableDates.includes(old)) select.value=old;
+}
+
+function renderCart(){
+ renderAreaOptions();
+ renderBookingDates();
+
+ const box=document.getElementById("cartItems");
+
+ if(!cart.length){
+  box.innerHTML='<div class="card empty">உங்கள் Cart காலியாக உள்ளது.</div>';
+  return;
+ }
+
+ box.innerHTML=cart.map(i=>{
+  const f=fish.find(x=>x.id===i.id);
+  if(!f) return "";
+
+  return `
+  <div class="card">
+   <div class="orderline">
+    <b>${esc(f.name)}</b>
+    <b>₹${f.min}–₹${f.max}/KG</b>
+   </div>
+   <div class="orderline">
+    <span>எடை</span><b>${formatQty(i.grams)}</b>
+   </div>
+   <div class="actions">
+    <button class="btn secondary" onclick="changeQty(${i.id},-250)">−</button>
+    <button class="btn secondary" onclick="changeQty(${i.id},250)">+</button>
+    <button class="btn danger" onclick="removeCart(${i.id})">Remove</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+/* FIRESTORE SETTINGS */
+
+async function loadSettings(){
+ try{
+  const snap=await getDoc(settingsRef);
+
+  if(snap.exists()){
+   const data=snap.data();
+   fish=data.fish || [...defaultFish];
+   areas=data.areas || ["Dalmiapuram","Pullambadi"];
+   availableDates=data.availableDates || [];
+  }else{
+   fish=[...defaultFish];
+   areas=["Dalmiapuram","Pullambadi"];
+   availableDates=[];
+  }
+
+  settingsLoaded=true;
+  renderFish();
+  renderCart();
+  renderBookingDates();
+  renderAreaOptions();
+
+ }catch(error){
+  console.error(error);
+  alert("Firebase Settings ஏற்ற முடியவில்லை: "+error.message);
+ }
+}
+
+async function saveSettings(){
+ if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID){
+  alert("Admin அனுமதி இல்லை");
+  return;
+ }
+
+ try{
+  await setDoc(settingsRef,{
+   fish,
+   areas,
+   availableDates,
+   updatedAt:serverTimestamp()
+  });
+  renderFish();
+  renderCart();
+  renderAdmin();
+ }catch(error){
+  alert("Save Error: "+error.message);
+ }
+}
+
+/* CUSTOMER AUTH */
+
+async function ensureCustomerAuth(){
+ if(auth.currentUser) return;
+
+ await signInAnonymously(auth);
+}
+
+/* PLACE ORDER */
+
+
+async function placeOrder(){
+ if(!cart.length){
+  alert("முதலில் மீன் தேர்வு செய்யுங்கள்");
+  return;
+ }
+
+ const name=document.getElementById("custName").value.trim();
+ const phone=document.getElementById("custPhone").value.trim();
+ const address=document.getElementById("custAddress").value.trim();
+ const date=document.getElementById("deliveryDate").value;
+ const area=document.getElementById("deliveryAreaSelect").value;
+
+ if(!name || !/^[0-9]{10}$/.test(phone) || !address || !date || !area){
+  alert("அனைத்து விவரங்களையும் சரியாக நிரப்பவும்");
+  return;
+ }
+
+ if(!availableDates.includes(date)){
+  alert("Available Booking Date தேர்வு செய்யவும்");
+  return;
+ }
+
+ if(new Date(date+"T00:00:00") < new Date(new Date().toDateString())){
+  alert("கடந்த தேதியைத் தேர்வு செய்ய முடியாது");
+  return;
+ }
+
+ // WhatsApp புதிய Tab திறக்க தயாராகிறது
+ let waTab=null;
+ try{
+  waTab=window.open("about:blank","_blank");
+ }catch(e){}
+
+ try{
+  await ensureCustomerAuth();
+
+  const items=cart.map(i=>{
+   const f=fish.find(x=>x.id===i.id);
+   return {
+    name:f ? f.name : "Fish",
+    grams:i.grams,
+    min:f ? f.min : 0,
+    max:f ? f.max : 0
+   };
+  });
+
+  const order={
+   name,
+   phone,
+   address,
+   area,
+   date,
+   time:"காலை 8:00 AM",
+   cleaning:document.getElementById("cleaning").value,
+   note:document.getElementById("customerNote").value.trim(),
+   items,
+   status:"புதிய முன்பதிவு",
+   finalRate:"",
+   ownerUid:auth.currentUser.uid,
+   createdAt:serverTimestamp()
+  };
+
+  // Firebase-ல் Order Save
+  const result=await addDoc(collection(db,"orders"),order);
+
+  // WhatsApp Message
+  const ADMIN_WHATSAPP="919965391463";
+
+  const message=
+`🐟 ZAMZAM SEA FOOD - NEW ORDER
+
+🆔 Order ID: ${result.id}
+
+👤 Name: ${name}
+📞 Phone: ${phone}
+📍 Area: ${area}
+🏠 Address: ${address}
+📅 Delivery Date: ${date}
+🕗 Time: காலை 8:00 AM
+
+🐟 Fish Details:
+${items.map(i=>i.name+" - "+i.grams+"g").join("\n")}
+
+🧹 Cleaning: ${order.cleaning}
+📝 Note: ${order.note || "இல்லை"}`;
+
+  const whatsappURL=
+   "https://wa.me/"+ADMIN_WHATSAPP+
+   "?text="+encodeURIComponent(message);
+
+  const savedPhone=phone;
+
+  cart=[];
+  saveCart();
+
+  document.getElementById("custName").value="";
+  document.getElementById("custPhone").value="";
+  document.getElementById("custAddress").value="";
+  document.getElementById("customerNote").value="";
+
+  alert("முன்பதிவு வெற்றிகரமாக பெறப்பட்டது! Order ID: "+result.id);
+
+  showPage("orders");
+  document.getElementById("lookupPhone").value=savedPhone;
+  findMyOrders();
+
+  // WhatsApp திறக்கும்
+  if(waTab){
+   waTab.location.href=whatsappURL;
+  }else{
+   window.location.href=whatsappURL;
+  }
+
+ }catch(error){
+  if(waTab) waTab.close();
+  alert("Order Save ஆகவில்லை: "+error.message);
+ }
+}
+
+
+/* CUSTOMER ORDERS */
+
+
+async function findMyOrders(){
+ const phone=document.getElementById("lookupPhone").value.trim();
+ const box=document.getElementById("myOrders");
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  box.innerHTML='<div class="empty">சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.</div>';
+  return;
+ }
+
+ try{
+  await ensureCustomerAuth();
+
+  const q=query(
+   collection(db,"orders"),
+   where("ownerUid","==",auth.currentUser.uid)
+  );
+
+  const snap=await getDocs(q);
+  const found=snap.docs
+   .map(d=>({id:d.id,...d.data()}))
+   .filter(o=>o.phone===phone);
+
+  box.innerHTML=found.length
+   ? found.map(orderHTML).join("")
+   : '<div class="empty">இந்த மொபைல் எண்ணில் Order இல்லை. இந்தச் சாதனத்தில் செய்த Orders மட்டுமே இங்கே தெரியும்.</div>';
+
+ }catch(error){
+  box.innerHTML='<div class="empty">Order பார்க்க முடியவில்லை: '+esc(error.message)+'</div>';
+ }
+}
+
+function orderHTML(o){
+ return `
+ <div class="order">
+  <h4>Order #${esc(o.id)}</h4>
+  <div class="orderline"><span>வாடிக்கையாளர்</span><b>${esc(o.name)}</b></div>
+  <div class="orderline"><span>Delivery Area</span><b>${esc(o.area||"")}</b></div>
+  <div class="orderline"><span>Delivery</span><b>${esc(o.date)} • ${esc(o.time)}</b></div>
+  <div class="orderline"><span>முகவரி</span><b>${esc(o.address)}</b></div>
+  <hr>
+  ${(o.items||[]).map(i=>`
+   <div class="orderline">
+    <span>${esc(i.name)} (${formatQty(i.grams||0)})</span>
+    <span>₹${i.min}–₹${i.max}/KG approx.</span>
+   </div>
+  `).join("")}
+  <div class="orderline"><span>Cleaning</span><b>${esc(o.cleaning)}</b></div>
+  <div class="orderline"><span>Status</span><b class="pill">${esc(o.status)}</b></div>
+  <div class="orderline">
+   <span>Final Rate</span>
+   <b>${o.finalRate ? "₹"+esc(o.finalRate) : "Market வாங்கிய பிறகு உறுதி செய்யப்படும்"}</b>
+  </div>
+  <div class="small">Payment: Cash on Delivery</div>
+ </div>`;
+}
+
+
+
+/* ADMIN LOGIN */
+
+async function adminLogin(){
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+
+ if(!email || !password){
+  alert("Email மற்றும் Password உள்ளிடவும்");
+  return;
+ }
+
+ try{
+  const credential=await signInWithEmailAndPassword(auth,email,password);
+
+  if(credential.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   alert("இந்தக் கணக்கிற்கு Admin அனுமதி இல்லை");
+   return;
+  }
+
+  isAdmin=true;
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+
+  await loadSettings();
+  await loadAllOrders();
+
+ }catch(error){
+  alert("Login Error: "+error.message);
+ }
+}
+
+async function adminLogout(){
+ isAdmin=false;
+ document.getElementById("adminLogin").classList.remove("hidden");
+ document.getElementById("adminPanel").classList.add("hidden");
+ document.getElementById("adminPassword").value="";
+ await signOut(auth);
+}
+
+/* ADMIN FISH MANAGEMENT */
+
+async function saveFish(){
+ const name=document.getElementById("fishName").value.trim();
+ const min=Number(document.getElementById("fishMin").value);
+ const max=Number(document.getElementById("fishMax").value);
+ const emoji=document.getElementById("fishEmoji").value.trim() || "🐟";
+ const image=document.getElementById("fishPhoto").value.trim();
+ const available=document.getElementById("fishAvailable").value==="yes";
+ const editId=Number(document.getElementById("editFishId").value);
+
+ if(!name || document.getElementById("fishMin").value==="" ||
+    document.getElementById("fishMax").value==="" || min<0 || max<min){
+  alert("சரியான மீன் பெயர் மற்றும் விலையை உள்ளிடவும்");
+  return;
+ }
+
+ if(editId){
+  const f=fish.find(x=>x.id===editId);
+  if(f) Object.assign(f,{name,min,max,emoji,available,image:image||f.image||""});
+ }else{
+  fish.push({id:Date.now(),name,min,max,emoji,available,image});
+ }
+
+ document.getElementById("editFishId").value="";
+ document.getElementById("fishName").value="";
+ document.getElementById("fishMin").value="";
+ document.getElementById("fishMax").value="";
+ document.getElementById("fishEmoji").value="";
+ document.getElementById("fishPhoto").value="";
+
+ await saveSettings();
+ alert("Fish details saved");
+}
+
+function editFish(id){
+ const f=fish.find(x=>x.id===id);
+ if(!f) return;
+
+ document.getElementById("editFishId").value=f.id;
+ document.getElementById("fishName").value=f.name;
+ document.getElementById("fishMin").value=f.min;
+ document.getElementById("fishMax").value=f.max;
+ document.getElementById("fishEmoji").value=f.emoji||"";
+ document.getElementById("fishPhoto").value=f.image||"";
+ document.getElementById("fishAvailable").value=f.available?"yes":"no";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteFish(id){
+ if(!confirm("இந்த மீனை நீக்கவா?")) return;
+
+ fish=fish.filter(x=>x.id!==id);
+ cart=cart.filter(x=>x.id!==id);
+ saveCart();
+ await saveSettings();
+}
+
+/* ADMIN AREA MANAGEMENT */
+
+async function addArea(){
+ const input=document.getElementById("newArea");
+ const name=input.value.trim();
+
+ if(!name) return;
+
+ if(areas.some(a=>a.toLowerCase()===name.toLowerCase())){
+  alert("இந்த Area ஏற்கனவே உள்ளது");
+  return;
+ }
+
+ areas.push(name);
+ input.value="";
+ await saveSettings();
+}
+
+async function deleteArea(name){
+ if(areas.length<=1){
+  alert("குறைந்தது ஒரு Delivery Area இருக்க வேண்டும்");
+  return;
+ }
+
+ if(!confirm(name+" பகுதியை நீக்கவா?")) return;
+
+ areas=areas.filter(a=>a!==name);
+ await saveSettings();
+}
+
+/* ADMIN BOOKING DATES */
+
+async function addBookingDate(){
+ const input=document.getElementById("newBookingDate");
+ const date=input.value;
+
+ if(!date){
+  alert("தேதியைத் தேர்வு செய்யவும்");
+  return;
+ }
+
+ if(availableDates.includes(date)){
+  alert("இந்த தேதி ஏற்கனவே உள்ளது");
+  return;
+ }
+
+ availableDates.push(date);
+ availableDates.sort();
+ input.value="";
+
+ await saveSettings();
+}
+
+async function deleteBookingDate(date){
+ if(!confirm("இந்த Booking தேதியை நீக்கவா?")) return;
+
+ availableDates=availableDates.filter(d=>d!==date);
+ await saveSettings();
+}
+
+/* ADMIN ORDERS */
+
+async function loadAllOrders(){
+ if(!isAdmin) return;
+
+ try{
+  const snap=await getDocs(collection(db,"orders"));
+  orders=snap.docs.map(d=>({id:d.id,...d.data()}));
+  orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderAdmin();
+ }catch(error){
+  alert("Orders Load Error: "+error.message);
+ }
+}
+
+async function updateOrder(id){
+ try{
+  const rate=document.getElementById("rate_"+id).value;
+  const status=document.getElementById("status_"+id).value;
+
+  await updateDoc(doc(db,"orders",id),{
+   finalRate:rate,
+   status,
+   updatedAt:serverTimestamp()
+  });
+
+  alert("Order update செய்யப்பட்டது");
+  await loadAllOrders();
+
+ }catch(error){
+  alert("Update Error: "+error.message);
+ }
+}
+
+
+function renderAdmin(){
+ if(!isAdmin) return;
+
+ renderAdminDates();
+
+ document.getElementById("adminAreaList").innerHTML=areas.map(a=>`
+  <div class="orderline">
+   <b>📍 ${esc(a)}</b>
+   <button class="btn danger" onclick="deleteArea('${esc(a).replace(/'/g,"\\'")}')">Delete</button>
+  </div>
+ `).join("");
+
+ document.getElementById("adminFishList").innerHTML=fish.map(f=>`
+  <div class="order">
+   <div class="orderline">
+    <b>${f.image
+      ? `<img src="${esc(f.image)}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;vertical-align:middle">`
+      : esc(f.emoji||"🐟")} ${esc(f.name)}</b>
+    <b>₹${f.min}–₹${f.max}/KG</b>
+   </div>
+   <div class="orderline">
+    <span>${f.available?"கிடைக்கும்":"கிடைக்காது"}</span>
+    <span>
+     <button class="btn secondary" onclick="editFish(${f.id})">Edit</button>
+     <button class="btn danger" onclick="deleteFish(${f.id})">Delete</button>
+    </span>
+   </div>
+  </div>
+ `).join("");
+
+ document.getElementById("allOrders").innerHTML=orders.length
+ ? orders.map(o=>`
+  <div class="order">
+   <h4>Order #${esc(o.id)} – ${esc(o.name)}</h4>
+   <div class="small">${esc(o.phone)} • ${esc(o.date)} • ${esc(o.area||"")}</div>
+   <div class="small">${esc(o.address)}</div>
+
+   ${(o.items||[]).map(i=>`
+    <div class="orderline">
+     <span>${esc(i.name)} – ${formatQty(i.grams||0)}</span>
+     <span>₹${i.min}–₹${i.max}/KG</span>
+    </div>
+   `).join("")}
+
+   <label>Final Total Amount (₹)</label>
+   <input id="rate_${esc(o.id)}" type="number" min="0"
+    placeholder="Final amount" value="${esc(o.finalRate||"")}">
+
+   <label>Order Status</label>
+   <select id="status_${esc(o.id)}">
+    ${[
+     "புதிய முன்பதிவு",
+     "Market-ல் வாங்கப்பட்டது",
+     "Final Rate உறுதி செய்யப்பட்டது",
+     "Delivery-க்கு புறப்பட்டது",
+     "Delivered",
+     "Cancelled"
+    ].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+   </select>
+
+   <button class="btn primary full" style="margin-top:9px"
+    onclick="updateOrder('${esc(o.id)}')">Order Update</button>
+
+   <p class="small">Payment: Cash on Delivery</p>
+  </div>
+ `).join("")
+ : '<div class="empty">இன்னும் Orders வரவில்லை.</div>';
+}
+
+function renderAdminDates(){
+ const box=document.getElementById("adminDateList");
+ if(!box) return;
+
+ box.innerHTML=availableDates.length
+ ? availableDates.map(date=>`
+  <div class="orderline">
+   <b>📅 ${esc(date)}</b>
+   <button class="btn danger" onclick="deleteBookingDate('${esc(date)}')">Delete</button>
+  </div>
+ `).join("")
+ : '<p class="empty">Booking Date எதுவும் சேர்க்கப்படவில்லை.</p>';
+}
+
+/* MAKE FUNCTIONS AVAILABLE TO HTML BUTTONS */
+
+Object.assign(window,{
+ showPage,addToCart,changeQty,removeCart,
+ placeOrder,findMyOrders,adminLogin,adminLogout,
+ saveFish,editFish,deleteFish,addArea,deleteArea,
+ addBookingDate,deleteBookingDate,updateOrder
+});
+
+/* STARTUP */
+
+onAuthStateChanged(auth,async user=>{
+ if(user){
+  await loadSettings();
+
+  if(user.uid===ADMIN_UID){
+   isAdmin=true;
+   document.getElementById("adminLogin").classList.add("hidden");
+   document.getElementById("adminPanel").classList.remove("hidden");
+   await loadAllOrders();
+  }
+}else{
+isAdmin=false;
+document.getElementById("adminLogin").classList.remove("hidden");
+document.getElementById("adminPanel").classList.add("hidden");
+
+if(!user){
+await signInAnonymously(auth);
+}
+}
+});
+
+updateCartCount();
+
+</script>
+
+</body>
+</html>
